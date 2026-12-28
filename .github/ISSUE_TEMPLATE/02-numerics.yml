@@ -1,0 +1,52 @@
+name: Numerical discrepancy
+description: Compare an estimated response or pressure with a numerical reference.
+labels: ["numerical discrepancy", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a small synthetic example. Omit private well data, credentials and proprietary files.
+        Report security concerns privately using the instructions in SECURITY.md.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Inverse solver
+        - Forward models
+        - Multiwell
+        - CLI and file formats
+        - Validation and benchmarks
+        - Documentation and examples
+        - CI and release
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: case
+    attributes:
+      label: "Reproducible case"
+      description: "Give a synthetic schedule, pressure times, units, datum and sign convention."
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: "Method and settings"
+      description: "Include version, solver, response grid, weights, rate treatment and warnings."
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: "Reference and tolerance"
+      description: "Explain how to reproduce the reference independently and what error is acceptable."
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: "Expected and observed values"
+      description: "List affected lags or times, source and receiver, units and measured error."
+    validations:
+      required: true

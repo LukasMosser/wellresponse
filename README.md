@@ -1,5 +1,7 @@
 # WellResponse
 
+[![CI](https://github.com/LukasMosser/wellresponse/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LukasMosser/wellresponse/actions/workflows/ci.yml) · [Releases](https://github.com/LukasMosser/wellresponse/releases) · [Report an issue](https://github.com/LukasMosser/wellresponse/issues/new/choose) · [Contributing](CONTRIBUTING.md)
+
 WellResponse estimates a well’s unit-rate pressure response from a changing production or injection history, then predicts pressure under a new schedule. This [MIT-licensed](LICENSE) Python library can also **fit several wells jointly and adjust uncertain rates**. A correction to a source’s rate is shared by every gauge that sees that source.
 
 Import **`wellresponse`** in Python or use **`wr`** on the command line. From the source tree, run the bundled Imperial example with [uv](#run-locally).
@@ -327,6 +329,8 @@ For the 100-seed run use `uv run --locked python examples/synthetic_recovery.py`
 ![Volve holdout results and bound sensitivity](docs/volve-holdout.png)
 
 ## Scope and provenance
+
+See the [automation guide](docs/automation.md) for CI, issue triage and release checks. Use [private reporting](SECURITY.md) for security concerns. Share synthetic data when reporting numerical discrepancies.
 
 The core solver, commands, examples and tests are original code under the [MIT license](LICENSE). The numerical reconstruction is included for research and comparison. Source papers, plotted data and third-party field data retain their respective terms. The packaged software contains no external PDF or Volve workbook. Consult source terms before redistributing benchmark or field material. No commercial software is required.
 

@@ -1,0 +1,35 @@
+inverse:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/wellresponse/{kernel,response,solver,smoothing,weights,gauss_newton}.py
+forward:
+  - changed-files:
+      - any-glob-to-any-file: ["src/wellresponse/forward/**", "src/wellresponse/forward_job.py"]
+multiwell:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/wellresponse/constraints.py
+          - examples/*{multiwell,three_wells,two_wells,cumming,interference}*
+cli:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/wellresponse/{__main__,batch,cli,case_io,fit_job,forward_job}.py
+          - examples/cases/**
+validation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - tests/**
+          - results/**
+          - examples/*benchmark*.py
+          - digitized/**
+          - volve/**
+          - verify_deconvolution.py
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ["*.md", "docs/**", "examples/*.ipynb"]
+ci:
+  - changed-files:
+      - any-glob-to-any-file: [".github/**", "pyproject.toml"]
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file: ["uv.lock"]

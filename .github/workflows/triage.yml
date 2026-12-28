@@ -1,0 +1,27 @@
+name: Triage issues
+
+on:
+  issues:
+    types: [opened, reopened, labeled, assigned, unassigned, closed]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: issue-triage-${{ github.event.issue.number }}
+  queue: max
+
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Apply issue labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I .github/scripts/triage.py

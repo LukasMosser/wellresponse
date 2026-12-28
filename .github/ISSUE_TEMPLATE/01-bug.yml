@@ -1,0 +1,52 @@
+name: Bug report
+description: Report a crash, unexpected behavior or incorrect file output.
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a small synthetic example. Omit private well data, credentials and proprietary files.
+        Report security concerns privately using the instructions in SECURITY.md.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Inverse solver
+        - Forward models
+        - Multiwell
+        - CLI and file formats
+        - Validation and benchmarks
+        - Documentation and examples
+        - CI and release
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: "What happened?"
+      description: "Include the exact error and which output you inspected."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "Minimal reproduction"
+      description: "Give runnable Python or CLI commands with small synthetic inputs."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behavior"
+      description: "Explain the expected behavior or link to its documentation."
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Environment"
+      description: "List the WellResponse version or commit, Python, NumPy, SciPy and OS."
+    validations:
+      required: true

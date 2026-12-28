@@ -1,0 +1,19 @@
+{
+  "triage": ["fef2c0", "New report awaiting review"],
+  "needs info": ["fbca04", "More details or a smaller reproducer are needed"],
+  "ready": ["0e8a16", "Scope and acceptance criteria have been reviewed"],
+  "in progress": ["1d76db", "Work on this issue has started"],
+  "bug": ["d73a4a", "Existing behavior differs from the intended behavior"],
+  "numerical discrepancy": ["b60205", "A computed result disagrees with a reference or tolerance"],
+  "enhancement": ["a2eeef", "A new capability or improvement"],
+  "task": ["5319e7", "Scoped work with a verification plan"],
+  "breaking change": ["b60205", "An incompatible change requiring user action"],
+  "dependencies": ["0366d6", "Dependency and lockfile updates"],
+  "inverse": ["006b75", "Single-well deconvolution, smoothing and rate estimation"],
+  "forward": ["0075ca", "Forward physics, rate superposition and synthetic data"],
+  "multiwell": ["0052cc", "Interference responses, reciprocity and constraints"],
+  "cli": ["1d76db", "Command line, case files and exported results"],
+  "validation": ["0e8a16", "Tests, reference comparisons and numerical benchmarks"],
+  "documentation": ["0075ca", "Guides, API documentation and worked examples"],
+  "ci": ["6f42c1", "Continuous integration, packaging and release automation"]
+}

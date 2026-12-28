@@ -1,0 +1,107 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  VECLIB_MAXIMUM_THREADS: "1"
+  MPLBACKEND: Agg
+
+jobs:
+  quality:
+    name: Lint, documentation and automation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.9.18"
+          enable-cache: false
+      - run: uv sync --locked --python 3.12
+      - run: uv run --locked ruff check src tests examples .github/scripts
+      - run: uv run --locked ruff format --check src tests examples .github/scripts
+      - run: python -m unittest discover -s .github/scripts -p "test_*.py" -v
+      - run: python .github/scripts/check_docs.py
+      - name: Recompute the benchmark table from archived fits
+        run: uv run --locked python examples/compare_open.py --summary-only
+
+  tests:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+        python: ["3.12"]
+        include:
+          - {os: ubuntu-24.04, python: "3.10"}
+          - {os: ubuntu-24.04, python: "3.14"}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.9.18"
+          enable-cache: false
+      - run: uv sync --locked --all-extras --python ${{ matrix.python }}
+      - run: uv run --locked --all-extras python -m pytest -q --tb=short
+      - run: uv run --locked --all-extras wr run examples/cases/imperial.json -o imperial-fit
+
+  package:
+    name: Test the wheel and source distribution
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.9.18"
+          enable-cache: false
+      - run: uv build --wheel --sdist
+      - run: python .github/scripts/check_package.py dist
+
+  gate:
+    name: CI gate
+    runs-on: ubuntu-24.04
+    needs: [quality, tests, package]
+    if: always()
+    permissions: {}
+    timeout-minutes: 2
+    steps:
+      - name: Require every job
+        env:
+          QUALITY: ${{ needs.quality.result }}
+          TESTS: ${{ needs.tests.result }}
+          PACKAGE: ${{ needs.package.result }}
+        run: test "$QUALITY" = success && test "$TESTS" = success && test "$PACKAGE" = success

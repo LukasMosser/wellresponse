@@ -1,0 +1,18 @@
+changelog:
+  categories:
+    - title: Breaking changes
+      labels: ["breaking change"]
+    - title: Fixes and numerical corrections
+      labels: ["bug", "numerical discrepancy"]
+    - title: Dependency updates
+      labels: ["dependencies"]
+    - title: New capabilities and model changes
+      labels: ["enhancement", "inverse", "forward", "multiwell", "cli"]
+    - title: Verification and benchmarks
+      labels: ["validation"]
+    - title: Guides and examples
+      labels: ["documentation"]
+    - title: Build and release tooling
+      labels: ["ci"]
+    - title: Other changes
+      labels: ["*"]

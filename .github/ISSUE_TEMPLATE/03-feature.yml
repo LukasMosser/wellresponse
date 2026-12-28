@@ -1,0 +1,45 @@
+name: Feature request
+description: Describe a well-test analysis or workflow that needs better support.
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a small synthetic example. Omit private well data, credentials and proprietary files.
+        Report security concerns privately using the instructions in SECURITY.md.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Inverse solver
+        - Forward models
+        - Multiwell
+        - CLI and file formats
+        - Validation and benchmarks
+        - Documentation and examples
+        - CI and release
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Use case"
+      description: "Which analysis are you trying to perform and what blocks it?"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Proposed behavior"
+      description: "Show how a user would call the API or CLI and what should change."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Acceptance criteria"
+      description: "Give a small example and a specific way to check the result."
+    validations:
+      required: true
