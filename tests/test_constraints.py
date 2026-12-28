@@ -86,8 +86,13 @@ def test_projected_jacobian_with_active_constraints_gaps_and_priors(duration, cu
     jac = problem.evaluate(z, jacobian=True)
     for _ in range(4):
         v = rng.normal(size=len(z))
-        h = 1.0e-5
-        fd = (problem.evaluate(z + h * v) - problem.evaluate(z - h * v)) / (2 * h)
+        # Interval averaging already subtracts similar integrals. A wider
+        # five-point stencil reduces cancellation while keeping O(h^4) error.
+        h = 5.0e-4
+        delta = h * v
+        inner = problem.evaluate(z + delta) - problem.evaluate(z - delta)
+        outer = problem.evaluate(z + 2 * delta) - problem.evaluate(z - 2 * delta)
+        fd = (8 * inner - outer) / (12 * h)
         np.testing.assert_allclose(jac @ v, fd, atol=2e-7, rtol=2e-7)
 
 

@@ -70,6 +70,19 @@ def test_sealing_fault_against_twenty_one_digitized_nodes():
     assert np.sqrt(np.mean(diff**2)) < 0.002
 
 
+def test_large_complex_arguments_have_finite_early_time_limits():
+    # Two early Talbot nodes for which unscaled K0 can return NaN.
+    s = (np.array([683.70576177 + 3142.94466308j, 681.7017487 + 1492.7186127j]) / 600) ** 2
+    isolated = fw.RadialWell(storage=100, skin=5)
+    fault = fw.RadialWell(storage=100, skin=5, fault_distance=300)
+    # The remote image is negligible, and a finite wing behaves as an infinite one.
+    with np.errstate(over="raise", invalid="raise"):
+        np.testing.assert_allclose(fault.transform(s), isolated.transform(s), rtol=1e-14)
+        high = s * 1.0e16
+        expected = np.pi / (high * np.sqrt(2 * np.sqrt(high)))
+        np.testing.assert_allclose(fw.BilinearFracture().transform(high), expected, rtol=1e-14)
+
+
 def test_annular_solver_against_laplace_with_storage_and_skin():
     t = np.geomspace(0.01, 50, 80)
     fv = fw.RadialFV(outer_radius=180.0, boundary="closed", storage=1.0, skin=2.0, cells=256)

@@ -11,7 +11,7 @@ from functools import lru_cache
 from math import factorial
 
 import numpy as np
-from scipy.special import kv, kve
+from scipy.special import kve
 
 from .analytic import _positive, _time
 
@@ -128,7 +128,10 @@ class RadialWell(_LaplaceModel):
         # Scaled Bessel functions cancel the exp(-u) that underflows in K0/K1.
         impedance = kve(0, u) / (u * kve(1, u)) + self.skin
         if self.fault_distance is not None:
-            impedance = impedance + kv(0, 2 * self.fault_distance * u)
+            # At early times the Talbot contour reaches large complex arguments.
+            # Evaluate K0 in scaled form first to avoid NaNs near underflow.
+            image = 2 * self.fault_distance * u
+            impedance = impedance + kve(0, image) * np.exp(-image)
         return impedance / (s * (1.0 + s * self.storage * impedance))
 
 
@@ -195,4 +198,7 @@ class BilinearFracture(_LaplaceModel):
 
     def transform(self, s):
         a = np.sqrt(2 * np.sqrt(s) / self.conductivity)
-        return np.pi / (s * self.conductivity * a * np.tanh(a))
+        # For Re(a) > 20, |tanh(a) - 1| < 9e-18. Some complex math
+        # libraries overflow at much larger inputs despite this finite limit.
+        tangent = np.tanh(np.where(a.real > 20, 20.0, a))
+        return np.pi / (s * self.conductivity * a * tangent)
