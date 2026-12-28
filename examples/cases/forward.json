@@ -1,0 +1,18 @@
+{
+  "times": "isolated_times.csv",
+  "time_column": "hour",
+  "receivers": ["p1", "p2"],
+  "rates": "two_rates.csv",
+  "runs": [
+    {
+      "name": "two-wells",
+      "method": "forward",
+      "p0": 5000,
+      "grid": {"first": 0.001, "nodes": 201},
+      "responses": [
+        [{"model": "line_source"}, {"model": "line_source", "radius": 35}],
+        [{"model": "line_source", "radius": 35}, {"model": "line_source"}]
+      ]
+    }
+  ]
+}

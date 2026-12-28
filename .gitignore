@@ -1,0 +1,21 @@
+.DS_Store
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+literature/
+*.zip
+.ipynb_checkpoints/
+results/cli-v*/
+
+# Local environment settings, reference papers and field measurements
+.env
+.env.*
+*.pdf
+*.xlsx
+volve/shutdown_windows.csv

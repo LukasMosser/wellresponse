@@ -1,0 +1,42 @@
+{
+  "pressure": "../../results/cumming_example1_pressure.csv",
+  "rates": "../../results/cumming_example1_schedule.csv",
+  "time_column": "hour",
+  "start_column": "hour",
+  "defaults": {
+    "p0": 5000,
+    "initial": "line_source",
+    "max_nfev": 500,
+    "ftol": 1e-8,
+    "grid": {"first": 0.001, "nodes": 29, "tail": [ 63245.553203367585]},
+    "normalization": "cumming",
+    "pressure_target": 1,
+    "pressure_weight": 1000,
+    "smoothness": 0.001,
+    "derivative_bounds": [3.257488532207521e-70, 2.515438670919167e+30]
+  },
+  "runs": [
+    {
+      "name": "unconstrained",
+      "method": "constrained",
+      "constraints": {
+        "interference_grid": {"first": 10, "nodes": 29, "tail": [ 63245.553203367585]},
+        "curvature": "normalized_slope",
+        "weight": 0
+      }
+    },
+    {
+      "name": "constrained",
+      "method": "constrained",
+      "constraints": {
+        "interference_grid": {"first": 10, "nodes": 29, "tail": [ 63245.553203367585]},
+        "curvature": "normalized_slope",
+        "late_start": 2000,
+        "late_mode": "terminal",
+        "constraint_scaling": "cumming",
+        "slopes": false,
+        "weight": 0.0001
+      }
+    }
+  ]
+}

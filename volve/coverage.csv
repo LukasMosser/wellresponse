@@ -1,0 +1,8 @@
+well,role,days,train_volume_days,train_pressure_days,test_volume_days,test_pressure_days,water_cut_2015Q1_pct,water_cut_2016Q1_pct,missing_pressure,zero_pressure,repeated_screened_pressure,zero_hours_positive_volume,positive_hours_zero_volume
+15/9-F-1 C,OP,461,368,368,93,93,52.57616,80.34254,0,0,2,0,2
+15/9-F-11,OP,461,368,368,93,93,32.28525,71.89286,0,0,2,1,0
+15/9-F-12,OP,461,368,0,93,0,41.55763,82.40386,0,461,0,0,0
+15/9-F-14,OP,461,368,367,93,93,92.35350,95.81465,0,1,2,0,0
+15/9-F-15 D,OP,461,368,368,93,93,5.02056,55.37018,0,0,2,0,0
+15/9-F-4,WI,461,368,0,93,0,,,461,0,0,0,0
+15/9-F-5,WI,461,368,0,93,0,,,461,0,0,1,0

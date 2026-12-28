@@ -1,0 +1,4 @@
+cyan_pixels,other_nonred_pixels,self_sum,cross_sum_lower,cost_per_pixel,self_coefficient,cross_coefficient_x10
+5,7,2.908396,42.8522,1.114786e-05,2.683095e-05,1.300734e-05
+6,6,2.908396,42.8522,1.114786e-05,2.299796e-05,1.560881e-05
+7,5,2.908396,42.8522,1.114786e-05,1.916497e-05,1.821027e-05

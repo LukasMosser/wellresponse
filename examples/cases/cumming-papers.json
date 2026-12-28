@@ -1,0 +1,33 @@
+{
+  "pressure": "../../results/three_wells_pressure.csv",
+  "rates": "../../results/three_wells_schedule.csv",
+  "time_column": "hour",
+  "start_column": "hour",
+  "prediction": {"rates": "isolated_rates.csv", "times": "isolated_times.csv"},
+  "defaults": {
+    "p0": 5000,
+    "initial": "line_source",
+    "max_nfev": 500,
+    "ftol": 1e-8,
+    "grid": {"first": 0.001, "nodes": 30, "tail": [17000, 1340000]},
+    "normalization": "cumming",
+    "pressure_target": 1,
+    "pressure_weight": 1000,
+    "smoothness": 0.00011,
+    "derivative_bounds": [3.257488532207521e-70, 2.515438670919167e+30],
+    "constraints": {
+      "interference_grid": {"first": 1, "nodes": 30, "tail": [17000, 1340000]},
+      "curvature": "slope_change",
+      "history_nodes": 30,
+      "interference_smoothness": 0.000006,
+      "late_start": 17000,
+      "late_mode": "terminal",
+      "constraint_scaling": "cumming",
+      "weight": 0.001
+    }
+  },
+  "runs": [
+    {"name": "buildups", "method": "constrained", "selection": "buildups"},
+    {"name": "full", "method": "constrained"}
+  ]
+}

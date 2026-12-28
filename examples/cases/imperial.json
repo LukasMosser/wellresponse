@@ -1,0 +1,18 @@
+{
+  "pressure": "../../digitized/imperial/2002_pressure.csv",
+  "time_column": "time_inferred",
+  "receivers": ["p_red_5pct"],
+  "rates": "../../digitized/imperial/2008_table1.csv",
+  "sources": ["q_measured"],
+  "defaults": {
+    "p0": 60,
+    "grid": {"first": 2, "nodes": 21},
+    "initial": 0.5,
+    "rate_weight": 44.8676,
+    "smoothness": 1.21351
+  },
+  "runs": [
+    {"name": "curvature", "method": "single", "penalty": "curvature"},
+    {"name": "slope", "method": "single", "penalty": "slope"}
+  ]
+}
